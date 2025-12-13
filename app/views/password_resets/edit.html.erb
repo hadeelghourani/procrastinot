@@ -1,0 +1,23 @@
+<h1>Reset password</h1>
+
+<%= form_with model: @user, url: password_reset_path(params[:id]), method: :patch do |f| %>
+  <% if @user.errors.any? %>
+    <ul>
+      <% @user.errors.full_messages.each do |m| %>
+        <li><%= m %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <div>
+    <%= f.label :password %><br>
+    <%= f.password_field :password %>
+  </div>
+
+  <div>
+    <%= f.label :password_confirmation %><br>
+    <%= f.password_field :password_confirmation %>
+  </div>
+
+  <%= f.submit "Update password" %>
+<% end %>

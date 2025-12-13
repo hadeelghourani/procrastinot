@@ -1,0 +1,10 @@
+<h1>Forgot your password?</h1>
+
+<%= form_with url: password_resets_path do |f| %>
+  <div>
+    <%= label_tag :email %><br>
+    <%= email_field_tag :email, params[:email], autofocus: true %>
+  </div>
+
+  <%= f.submit "Send reset link" %>
+<% end %>
